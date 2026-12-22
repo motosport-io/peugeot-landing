@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --font-latin: "Peugeot New", "Latin Temporary", "Heebo", Arial, sans-serif;
+  --font-he: "Heebo", Arial, sans-serif;
+  --color-stage: #0d0e10;
+  --color-stage-ink: #f1f2f3;
+  --color-stage-muted: #a3a8ae;
+  --color-paper: #eceef0;
+  --color-paper-ink: #111417;
+  --color-paper-muted: #525a62;
+}
+
+:root {
+  --header: 4rem;
+  --strip: 5.5rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+}
+body {
+  background: var(--color-stage);
+  color: var(--color-stage-ink);
+  font-family: var(--font-he);
+  -webkit-font-smoothing: antialiased;
+}
+.latin {
+  font-family: var(--font-latin);
+  font-stretch: 108%;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* חיווי זמני: בולט בכוונה, ולא יכול להגיע לגרסת live. */
+.pending {
+  font-family: var(--font-he);
+  font-weight: 400;
+  letter-spacing: 0;
+  border-bottom: 1px dashed currentColor;
+}
+
+/* ---------- אולם התצוגה ---------- */
+.showroom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+}
+.bay-slot {
+  container-type: size;
+  height: 74vw;
+  min-width: 0;
+}
+.bay-slot:last-child {
+  grid-column: 1 / -1;
+  height: 62vw;
+}
+.bay {
+  --u: 1cqi;
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wall);
+  color: var(--ink);
+  transition: background-color 0.5s var(--ease);
+  animation: bay-rise 0.9s var(--ease) both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+.bay:focus-visible {
+  outline-offset: -6px;
+}
+.bay-set {
+  position: absolute;
+  inset: 27% 0 auto;
+  width: 100%;
+  height: 45.1%;
+  fill: var(--set);
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--ease);
+}
+.bay-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: var(--floor);
+  transform-origin: 50% 100%;
+  transition: transform 0.7s var(--ease);
+}
+.bay-name {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(7 * var(--u));
+  inset-inline: calc(7 * var(--u));
+  font-size: calc(13.2 * var(--u));
+  line-height: 0.98;
+}
+.bay-name span {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+.bay-bike {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 17%;
+  left: 50%;
+  width: calc(92 * var(--u) * var(--scale));
+  translate: -50% 0;
+  transition: transform 0.7s var(--ease);
+  animation: bike-in 0.9s var(--ease) both;
+  animation-delay: calc(var(--i) * 55ms + 180ms);
+}
+/* צל מגע על הרצפה, מאחורי התמונה המקורית. */
+.bay-bike::before {
+  content: "";
+  position: absolute;
+  inset: auto 6% -1%;
+  height: 11%;
+  border-radius: 50%;
+  background: #000;
+  opacity: 0.42;
+  filter: blur(calc(2.4 * var(--u)));
+}
+.bay-foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto calc(7 * var(--u)) 3.2%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--floor-ink);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+.bay-price {
+  font-family: var(--font-latin);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.bay-arrow {
+  flex: none;
+  width: 1.5rem;
+  transition: transform 0.5s var(--ease);
+}
+
+/* החלון השביעי במובייל: שם בצד אחד, כלי בצד השני. */
+@media (max-width: 1023px) {
+  .bay-slot:last-child .bay {
+    --u: 0.56cqi;
+  }
+  .bay-slot:last-child .bay-bike {
+    left: 36%;
+    width: calc(88 * var(--u));
+    inset-block-end: 12%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .showroom-wrap {
+    height: calc(100svh - var(--header));
+    min-height: 36rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .showroom {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .bay-slot,
+  .bay-slot:last-child {
+    flex: 1 1 0;
+    height: auto;
+    transition: flex-grow 0.7s var(--ease);
+  }
+  .bay-name {
+    inset-block-start: 1.75rem;
+  }
+  .bay-foot {
+    bottom: 1.5rem;
+  }
+  .bay-slot:focus-within:has(:focus-visible) {
+    flex-grow: 1.75;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .bay-slot:hover {
+    flex-grow: 1.75;
+  }
+}
+@media (hover: hover) {
+  .bay:hover {
+    background: var(--wall-active);
+  }
+  .bay:hover .bay-set {
+    transform: scaleY(1.04);
+  }
+  .bay:hover .bay-floor {
+    transform: scaleY(1.14);
+  }
+  .bay:hover .bay-bike {
+    transform: scale(1.03);
+  }
+  .bay:hover .bay-arrow {
+    transform: translateX(-0.4rem);
+  }
+}
+
+@keyframes bay-rise {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes bike-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12%);
+  }
+}
+
+/* ---------- מעבר מחלון לעמוד הדגם ---------- */
+.stage-target {
+  view-transition-name: stage;
+}
+::view-transition-group(stage) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(stage),
+::view-transition-new(stage) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

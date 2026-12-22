@@ -1,0 +1,43 @@
+/*
+ * מקום אחד לכל הפונטים.
+ *
+ * הטמעת הפונט הרשמי: להניח את שני הקבצים ב-public/fonts
+ * ולהסיר את סימני ההערה מהבלוק הבא. אין צורך בשום שינוי אחר.
+ *
+@font-face {
+  font-family: "Peugeot New";
+  src: url("/fonts/PeugeotNew-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Peugeot New";
+  src: url("/fonts/PeugeotNew-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+ */
+
+/* פונט לועזי זמני (Archivo). אינו הפונט הרשמי של פיג'ו. */
+@font-face {
+  font-family: "Latin Temporary";
+  src: url("/fonts/temp-archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Heebo";
+  src: url("/fonts/heebo-hebrew-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Heebo";
+  src: url("/fonts/heebo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
