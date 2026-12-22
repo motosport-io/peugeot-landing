@@ -17,6 +17,11 @@ export const site = {
     dlb: null as Asset | null,
   },
 
+  /** אחריות אחידה לכל הדגמים. terms: תנאים רשמיים, טרם סופקו. */
+  warranty: { years: 4, label: "שנות אחריות", scope: "על כל הדגמים", terms: null as string | null },
+
+  priceNote: 'המחירים כוללים מע"מ והוצאות רישוי.',
+
   whatsapp: {
     /** פורמט בינלאומי, ספרות בלבד, ללא + וללא 0 מוביל. */
     number: null as string | null,

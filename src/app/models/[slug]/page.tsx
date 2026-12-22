@@ -19,7 +19,7 @@ export default async function ModelPage({ params }: Props) {
   const model = getModel((await params).slug);
   if (!model) notFound();
   return (
-    <section className="stage-target" style={{ background: model.theme.wall, color: model.theme.ink }}>
+    <section className="stage-target bg-stage">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 px-5 py-10 lg:px-8">
         <h1 className="latin text-[clamp(2.5rem,7vw,7rem)] leading-[0.95]" lang="en" dir="ltr">{model.name}</h1>
         <p className="text-lg"><Pending>עמוד הדגם ייבנה בשלב הבא</Pending></p>

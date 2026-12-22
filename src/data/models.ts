@@ -2,7 +2,7 @@ import type { Model, ModelColor, ModelImage } from "./types";
 
 /**
  * נתוני שבעת הדגמים, לפי סדר התצוגה באתר.
- * מחיר, תוכן, טכנולוגיות, מפרט וקישור: null עד לקבלת האקסל.
+ * תוכן, טכנולוגיות, מפרט וקישור: null עד לקבלת האקסל.
  */
 
 const studio =
@@ -17,7 +17,6 @@ const studio =
     name,
     bounds,
     image: `/images/${slug}/studio/${slug}-${id}.webp`,
-    price: null,
     ...extra,
   });
 
@@ -56,6 +55,11 @@ export const models: Model[] = [
     name: "Metropolis SW",
     nameLines: ["Metropolis", "SW"],
     showroomColor: "mystic-green",
+    price: 62990,
+    scene: {
+      image: ambience("metropolis-sw", 2, 1400, 1050, ""),
+      region: { left: 63, top: 0, right: 100, bottom: 100 },
+    },
     scale: 1,
     colors: [
       metropolis("mystic-green", "Mystic Green", [52, 220, 1550, 1327]),
@@ -65,14 +69,7 @@ export const models: Model[] = [
     ambience: [
       ambience("metropolis-sw", 2, 1400, 1050, "Metropolis SW ירוק חונה ליד בנייני אבן"),
     ],
-    theme: {
-      wall: "#c9c3b7",
-      wallActive: "#d6d1c6",
-      set: "#b8b1a3",
-      floor: "#9b9588",
-      ink: "#14221f",
-      floorInk: "#0c1513",
-    },
+    theme: { accent: "#e3d3b4" },
     ...pendingContent,
   },
   {
@@ -80,7 +77,12 @@ export const models: Model[] = [
     name: "XP 400 GT",
     nameLines: ["XP 400", "GT"],
     showroomColor: "satin-titanium",
-    scale: 0.96,
+    price: 43990,
+    scene: {
+      image: ambience("xp400-gt", 1, 2400, 1600, ""),
+      region: { left: 0, top: 0, right: 38, bottom: 100 },
+    },
+    scale: 1,
     colors: [
       gt("satin-titanium", "Satin Titanium", [109, 146, 1538, 1448]),
       gt("matt-black", "Matt Black", [48, 112, 1551, 1483]),
@@ -89,14 +91,7 @@ export const models: Model[] = [
     ambience: [
       ambience("xp400-gt", 1, 2400, 1600, "XP 400 GT שחור במישור כהה מול גבעה בצבעי סתיו"),
     ],
-    theme: {
-      wall: "#2b2a2c",
-      wallActive: "#363436",
-      set: "#8f3b18",
-      floor: "#161517",
-      ink: "#f3f1ee",
-      floorInk: "#f3f1ee",
-    },
+    theme: { accent: "#f08a4b" },
     ...pendingContent,
   },
   {
@@ -104,7 +99,12 @@ export const models: Model[] = [
     name: "XP 400 Allure",
     nameLines: ["XP 400", "Allure"],
     showroomColor: "pulsar-blue",
-    scale: 0.96,
+    price: 41990,
+    scene: {
+      image: ambience("xp400-allure", 2, 2121, 1414, ""),
+      region: { left: 0, top: 0, right: 38, bottom: 100 },
+    },
+    scale: 1,
     colors: [
       allure("pulsar-blue", "Pulsar Blue", [83, 78, 1518, 1445]),
       allure("sideral-mat-black", "Sideral Mat Black", [75, 142, 1524, 1521]),
@@ -113,22 +113,20 @@ export const models: Model[] = [
     ambience: [
       ambience("xp400-allure", 1, 2156, 1391, "XP 400 Allure שחור מהצד מול קו רקיע של מגדלים"),
     ],
-    theme: {
-      wall: "#aeb6bd",
-      wallActive: "#bcc4ca",
-      set: "#d3d9dd",
-      floor: "#89929a",
-      ink: "#101820",
-      floorInk: "#080d12",
-    },
+    theme: { accent: "#c9d6e0" },
     ...pendingContent,
   },
   {
     slug: "pulsion-evo-125",
     name: "Pulsion EVO 125",
-    nameLines: ["Pulsion EVO", "125"],
-    showroomColor: "luxus-grey",
-    scale: 0.86,
+    nameLines: ["Pulsion", "EVO 125"],
+    showroomColor: "midnight-blue",
+    price: 19990,
+    scene: {
+      image: ambience("pulsion-evo-125", 1, 1920, 1221, ""),
+      region: { left: 62, top: 0, right: 100, bottom: 100 },
+    },
+    scale: 0.92,
     colors: [
       pulsion("luxus-grey", "Luxus Grey", [191, 78, 1409, 1460]),
       pulsion("midnight-blue", "Midnight Blue", [190, 78, 1409, 1460]),
@@ -141,21 +139,20 @@ export const models: Model[] = [
       ambience("pulsion-evo-125", 4, 2400, 1600, "תא האחסון הפתוח של Pulsion EVO 125 עם שתי קסדות"),
       ambience("pulsion-evo-125", 5, 2400, 1538, "שלושה כלי Pulsion EVO בשורה מול חזית מוארת"),
     ],
-    theme: {
-      wall: "#1b2f66",
-      wallActive: "#23408c",
-      set: "#c4d6ee",
-      floor: "#101c40",
-      ink: "#f2f6fc",
-      floorInk: "#f2f6fc",
-    },
+    theme: { accent: "#9cc4ff" },
     ...pendingContent,
   },
   {
     slug: "pulsion-evo-urban-125",
     name: "Pulsion EVO Urban 125",
-    nameLines: ["Pulsion EVO", "Urban 125"],
-    showroomColor: "mat-black",
+    nameLines: ["Pulsion", "EVO Urban", "125"],
+    showroomColor: "luxus-grey",
+    price: 21990,
+    scene: {
+      image: ambience("pulsion-evo-urban-125", 2, 1920, 1280, ""),
+      region: { left: 73.5, top: 0, right: 100, bottom: 100 },
+      exposure: 1.7,
+    },
     scale: 1,
     colors: [
       urban("mat-black", "Mat Black", [52, 101, 1550, 1445]),
@@ -166,14 +163,7 @@ export const models: Model[] = [
     ambience: [
       ambience("pulsion-evo-urban-125", 1, 1920, 1280, "Pulsion EVO Urban 125 שחור עם ארגז אחורי בתאורת לילה"),
     ],
-    theme: {
-      wall: "#d29a3f",
-      wallActive: "#e0a94b",
-      set: "#b98230",
-      floor: "#a87830",
-      ink: "#1d1407",
-      floorInk: "#0f0a03",
-    },
+    theme: { accent: "#f0c27a" },
     ...pendingContent,
   },
   {
@@ -181,7 +171,12 @@ export const models: Model[] = [
     name: "Django 125",
     nameLines: ["Django", "125"],
     showroomColor: "dragon-red-milky-white",
-    scale: 0.96,
+    price: 17990,
+    scene: {
+      image: ambience("django-125", 1, 2400, 1600, ""),
+      region: { left: 0, top: 0, right: 60, bottom: 100 },
+    },
+    scale: 1,
     colors: [
       django("dragon-red-milky-white", "Dragon Red / Milky White", [63, 79, 1538, 1455]),
       django("deep-lake-green-satin-silver", "Deep Lake Green / Satin Silver", [63, 78, 1537, 1454]),
@@ -200,14 +195,7 @@ export const models: Model[] = [
       ambience("django-125", 3, 2400, 1600, "Django 125 בצבע פיסטוק מתחת לעץ על שפת הנהר"),
       ambience("django-125", 4, 1080, 1350, "Django 125 לבן עם פסים כחולים מול דלת כחולה"),
     ],
-    theme: {
-      wall: "#a9c48f",
-      wallActive: "#b8d29d",
-      set: "#d9e6c8",
-      floor: "#7f9c66",
-      ink: "#16260f",
-      floorInk: "#0c1608",
-    },
+    theme: { accent: "#c5e0a6" },
     ...pendingContent,
   },
   {
@@ -215,7 +203,13 @@ export const models: Model[] = [
     name: "Kisbee M 125",
     nameLines: ["Kisbee M", "125"],
     showroomColor: "antarctica-white",
-    scale: 0.96,
+    price: 13990,
+    scene: {
+      image: ambience("kisbee-m-125", 1, 2288, 1088, ""),
+      region: { left: 0, top: 0, right: 15, bottom: 100 },
+      wideRegion: { left: 72, top: 0, right: 100, bottom: 37 },
+    },
+    scale: 1,
     colors: [
       kisbee("antarctica-white", "Antarctica White", [104, 80, 1496, 1453]),
       kisbee("jet-black", "Jet Black", [104, 80, 1496, 1453]),
@@ -229,14 +223,7 @@ export const models: Model[] = [
       ambience("kisbee-m-125", 4, 1600, 1600, "Kisbee M 125 שחור בערב מעל אורות העיר"),
       ambience("kisbee-m-125", 5, 1600, 1600, "Kisbee M 125 שחור מול בניין עם מרפסות מעוגלות"),
     ],
-    theme: {
-      wall: "#e58a64",
-      wallActive: "#f09a74",
-      set: "#f7c98e",
-      floor: "#cb7350",
-      ink: "#2a0f05",
-      floorInk: "#1a0802",
-    },
+    theme: { accent: "#ffc59e" },
     ...pendingContent,
   },
 ];

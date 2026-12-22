@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
+import { site } from "@/config/site";
 import { getColor, models } from "@/data/models";
 import type { Model } from "@/data/types";
 import { modelPrice } from "@/lib/price";
-import { BaySet } from "./BaySet";
+import { BayScene } from "./BayScene";
 import { Pending } from "./Pending";
 import { BayLink } from "./StageTransition";
 import { StudioImage } from "./StudioImage";
@@ -19,32 +20,27 @@ function Price({ model }: { model: Model }) {
 }
 
 function Bay({ model, index }: { model: Model; index: number }) {
-  const { theme } = model;
   const color = getColor(model);
   const style = {
     "--i": index,
     "--scale": model.scale,
-    "--wall": theme.wall,
-    "--wall-active": theme.wallActive,
-    "--set": theme.set,
-    "--floor": theme.floor,
-    "--ink": theme.ink,
-    "--floor-ink": theme.floorInk,
+    "--accent": model.theme.accent,
   } as CSSProperties;
 
   return (
     <li className="bay-slot">
       <BayLink slug={model.slug} className="bay" style={style}>
-        <BaySet slug={model.slug} />
-        <span className="bay-floor" aria-hidden />
+        <BayScene scene={model.scene} priority={index < 2} />
         <h2 className="bay-name latin" lang="en">
-          <span>{model.nameLines[0]}</span> <span>{model.nameLines[1]}</span>
+          {model.nameLines.map((line) => (
+            <span key={line}>{line} </span>
+          ))}
         </h2>
         <div className="bay-bike">
           <StudioImage
             color={color}
             alt={`${model.name} בצבע ${color.name}`}
-            sizes="(min-width: 1024px) 24vw, 50vw"
+            sizes="(min-width: 1024px) 32vw, 64vw"
             priority={index < 4}
           />
         </div>
@@ -60,12 +56,26 @@ function Bay({ model, index }: { model: Model; index: number }) {
   );
 }
 
+function Warranty() {
+  const { years, label, scope } = site.warranty;
+  return (
+    <p className="warranty">
+      <span className="warranty-years latin">{years}</span>{" "}
+      <span className="flex flex-col">
+        <span className="text-3xl leading-tight font-bold lg:text-4xl lg:leading-tight">{label}</span>{" "}
+        <span className="text-xl text-stage-muted lg:text-2xl">{scope}</span>
+      </span>
+    </p>
+  );
+}
+
 export function Showroom() {
   return (
     <section className="showroom-wrap" aria-labelledby="showroom-title">
-      <div className="order-last flex min-h-(--strip) items-center px-5 py-6 lg:px-8 lg:py-0">
-        <h1 id="showroom-title" className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <span className="latin text-2xl" lang="en" dir="ltr">Peugeot Motocycles</span>
+      <div className="flex flex-col gap-7 px-5 pt-5 pb-7 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:pt-2 lg:pb-6">
+        <Warranty />
+        <h1 id="showroom-title" className="flex flex-col gap-1 max-lg:order-first lg:items-end">
+          <span className="latin self-start text-2xl lg:self-end" lang="en" dir="ltr">{site.brand}</span>
           <span className="text-base text-stage-muted">שבעה דגמים באולם התצוגה. בחרו דגם כדי להיכנס.</span>
         </h1>
       </div>
@@ -74,6 +84,7 @@ export function Showroom() {
           <Bay key={m.slug} model={m} index={i} />
         ))}
       </ul>
+      <p className="flex items-center px-5 py-6 text-base text-stage-muted lg:h-18 lg:px-8 lg:py-0">{site.priceNote}</p>
     </section>
   );
 }

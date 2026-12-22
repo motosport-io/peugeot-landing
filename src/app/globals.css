@@ -14,7 +14,6 @@
 
 :root {
   --header: 4rem;
-  --strip: 5.5rem;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
 }
 
@@ -48,20 +47,31 @@ body {
 }
 
 /* ---------- אולם התצוגה ---------- */
+.warranty {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.warranty-years {
+  font-size: 6.5rem;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  /* מיישר את הספרה, שאין לה חלק יורד, למרכז השורה */
+  padding-block-start: 0.04em;
+}
 .showroom {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
+  gap: 3px;
 }
 .bay-slot {
   container-type: size;
-  height: 74vw;
+  height: 82vw;
   min-width: 0;
 }
 .bay-slot:last-child {
   grid-column: 1 / -1;
-  height: 62vw;
+  height: 66vw;
 }
 .bay {
   --u: 1cqi;
@@ -69,83 +79,103 @@ body {
   display: block;
   height: 100%;
   overflow: hidden;
-  background: var(--wall);
-  color: var(--ink);
-  transition: background-color 0.5s var(--ease);
+  background: var(--color-stage);
+  color: #fff;
   animation: bay-rise 0.9s var(--ease) both;
   animation-delay: calc(var(--i) * 55ms);
 }
 .bay:focus-visible {
   outline-offset: -6px;
 }
-.bay-set {
+/*
+ * התמונה המקורית, ממוקמת כך שרק האזור הנקי מכלי (--l --t --w --h, כשברים)
+ * ממלא את החלון. היחס נשמר תמיד.
+ */
+.bay-scene {
   position: absolute;
-  inset: 27% 0 auto;
-  width: 100%;
-  height: 45.1%;
-  fill: var(--set);
-  transform-origin: 50% 100%;
-  transition: transform 0.7s var(--ease);
+  inset: 0;
+  transition: transform 1.2s var(--ease);
+  animation: scene-settle 1.6s var(--ease) both;
+  animation-delay: calc(var(--i) * 55ms);
 }
-.bay-floor {
+.bay-scene img {
   position: absolute;
-  inset: auto 0 0;
-  height: 28%;
-  background: var(--floor);
-  transform-origin: 50% 100%;
-  transition: transform 0.7s var(--ease);
+  left: 50%;
+  top: 50%;
+  height: auto;
+  max-width: none;
+  width: max(100cqw / var(--w), 100cqh / var(--h) * var(--ratio));
+  transform: translate(
+    calc(-100% * (var(--l) + var(--w) / 2)),
+    calc(-100% * (var(--t) + var(--h) / 2))
+  );
+}
+/* הצללה לקריאות: כהה מאחורי השם והמחיר, פתוחה במרכז. */
+/* גבול פנימי לרקע, כדי שלא ייחשף פיקסל בהיר בקצה החלון בזמן ההתרחבות. */
+.bay-frame {
+  position: absolute;
+  inset: 0 2px;
+  overflow: hidden;
+}
+.bay-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgb(8 9 11 / 0.72), rgb(8 9 11 / 0.38) 24%, transparent 46%),
+    linear-gradient(to top, rgb(8 9 11 / 0.9) 6%, rgb(8 9 11 / 0.5) 20%, transparent 44%);
 }
 .bay-name {
   position: absolute;
   z-index: 2;
-  inset-block-start: calc(7 * var(--u));
-  inset-inline: calc(7 * var(--u));
-  font-size: calc(13.2 * var(--u));
-  line-height: 0.98;
+  inset-block-start: calc(6 * var(--u));
+  inset-inline: calc(5 * var(--u));
+  font-size: calc(16.9 * var(--u));
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  transition: transform 0.7s var(--ease);
 }
 .bay-name span {
   display: block;
   width: fit-content;
   white-space: nowrap;
 }
+.bay-name span + span {
+  color: var(--accent);
+}
 .bay-bike {
   position: absolute;
   z-index: 1;
   inset-block-end: 17%;
   left: 50%;
-  width: calc(92 * var(--u) * var(--scale));
+  width: min(97 * var(--u) * var(--scale), 74cqh);
   translate: -50% 0;
   transition: transform 0.7s var(--ease);
   animation: bike-in 0.9s var(--ease) both;
   animation-delay: calc(var(--i) * 55ms + 180ms);
 }
-/* צל מגע על הרצפה, מאחורי התמונה המקורית. */
+/* צל מגע על הקרקע, מאחורי התמונה המקורית. */
 .bay-bike::before {
   content: "";
   position: absolute;
-  inset: auto 6% -1%;
-  height: 11%;
-  border-radius: 50%;
-  background: #000;
-  opacity: 0.42;
-  filter: blur(calc(2.4 * var(--u)));
+  inset: auto 0 -5%;
+  height: 20%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.55) 50%, transparent);
 }
 .bay-foot {
   position: absolute;
   z-index: 2;
-  inset: auto calc(7 * var(--u)) 3.2%;
+  inset: auto calc(5 * var(--u)) 3.4%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  color: var(--floor-ink);
-  font-size: 0.875rem;
-  line-height: 1.25;
 }
 .bay-price {
   font-family: var(--font-latin);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: clamp(1.125rem, 11.5 * var(--u), 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 .bay-arrow {
@@ -159,17 +189,26 @@ body {
   .bay-slot:last-child .bay {
     --u: 0.56cqi;
   }
+  .bay-slot:last-child .bay-scene img {
+    --l: var(--wide-l);
+    --t: var(--wide-t);
+    --w: var(--wide-w);
+    --h: var(--wide-h);
+  }
   .bay-slot:last-child .bay-bike {
-    left: 36%;
-    width: calc(88 * var(--u));
-    inset-block-end: 12%;
+    left: 40%;
+    width: 56cqw;
+    inset-block-end: 9%;
   }
 }
 
 @media (min-width: 1024px) {
+  .warranty-years {
+    font-size: 8rem;
+  }
   .showroom-wrap {
     height: calc(100svh - var(--header));
-    min-height: 36rem;
+    min-height: 38rem;
     display: flex;
     flex-direction: column;
   }
@@ -177,8 +216,6 @@ body {
     flex: 1;
     min-height: 0;
     display: flex;
-    gap: 6px;
-    padding: 0 6px;
   }
   .bay-slot,
   .bay-slot:last-child {
@@ -187,32 +224,26 @@ body {
     transition: flex-grow 0.7s var(--ease);
   }
   .bay-name {
-    inset-block-start: 1.75rem;
+    inset-block-start: 1.5rem;
   }
   .bay-foot {
-    bottom: 1.5rem;
+    bottom: 1.25rem;
   }
   .bay-slot:focus-within:has(:focus-visible) {
-    flex-grow: 1.75;
+    flex-grow: 2.3;
   }
 }
 @media (min-width: 1024px) and (hover: hover) {
   .bay-slot:hover {
-    flex-grow: 1.75;
+    flex-grow: 2.3;
   }
 }
 @media (hover: hover) {
-  .bay:hover {
-    background: var(--wall-active);
+  .bay:hover .bay-scene {
+    transform: scale(1.07);
   }
-  .bay:hover .bay-set {
-    transform: scaleY(1.04);
-  }
-  .bay:hover .bay-floor {
-    transform: scaleY(1.14);
-  }
-  .bay:hover .bay-bike {
-    transform: scale(1.03);
+  .bay:hover .bay-name {
+    transform: translateY(0.35rem);
   }
   .bay:hover .bay-arrow {
     transform: translateX(-0.4rem);
@@ -225,6 +256,11 @@ body {
   }
   to {
     clip-path: inset(0);
+  }
+}
+@keyframes scene-settle {
+  from {
+    scale: 1.18;
   }
 }
 @keyframes bike-in {

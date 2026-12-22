@@ -11,29 +11,38 @@ export type ModelColor = {
   bounds: [number, number, number, number];
   /** ערך תצוגה שנדגם מהתמונה, לא קוד צבע רשמי. ייקבע בשלב עמודי הדגם. */
   swatch?: string[];
-  /** מחיר רכישה בש"ח. null = טרם סופק. */
-  price: number | null;
+  /** רק אם לצבע הזה מחיר שונה ממחיר הדגם. אין למלא ללא אישור. */
+  price?: number;
+};
+
+/** אזור בתמונת אווירה שאין בו כלי, באחוזים מהתמונה המקורית. הקובץ עצמו לא נחתך. */
+export type Region = { left: number; top: number; right: number; bottom: number };
+
+export type Scene = {
+  image: ModelImage;
+  region: Region;
+  /** תאורת הרקע בלבד, 1 = כמו במקור. אינו משפיע על תמונת הכלי. */
+  exposure?: number;
+  /** אזור רחב לחלון ברוחב מלא במובייל. */
+  wideRegion?: Region;
 };
 
 export type ModelTheme = {
-  /** צבע הקיר בחלון התצוגה, ובמעבר עכבר. */
-  wall: string;
-  wallActive: string;
-  /** צבע התפאורה המצוירת. */
-  set: string;
-  floor: string;
-  ink: string;
-  /** צבע הטקסט על הרצפה. */
-  floorInk: string;
+  /** גוון ההדגשה של הדגם, לשורה השנייה בשם. */
+  accent: string;
 };
 
 export type Model = {
   slug: string;
   name: string;
-  /** חלוקת השם לשתי שורות בתצוגה. */
-  nameLines: [string, string];
+  /** חלוקת השם לשורות בתצוגה. */
+  nameLines: string[];
+  /** מחיר רכישה בש"ח, כולל מע"מ והוצאות רישוי. null = טרם סופק. */
+  price: number | null;
   /** הצבע שמוצג בעמוד הראשי. */
   showroomColor: string;
+  /** הרקע הצילומי של חלון הדגם. */
+  scene: Scene;
   /** יחס גודל בתצוגה, לאיזון בין זוויות צילום שונות. */
   scale: number;
   colors: ModelColor[];
